@@ -1,0 +1,21 @@
+# 虚拟环境
+.venv/
+
+# 输出数据
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
