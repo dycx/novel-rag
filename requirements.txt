@@ -1,5 +1,9 @@
 # novel-rag 依赖
 # Python 3.11+
+#
+# PyTorch 从 PyPI 安装时自带 CUDA 12.x 运行时（Linux/Windows）。
+# 不需要单独安装 CUDA Toolkit，只需有 NVIDIA 驱动 (525.60+)。
+# macOS 自动使用 MPS (Apple Silicon) 或 CPU。
 
 sentence-transformers>=5.0.0
 chromadb>=1.0.0

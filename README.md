@@ -19,20 +19,64 @@
 ## 环境要求
 
 - Python 3.11+
-- macOS / Linux
-- LM Studio（查询时需要，本地运行端口 1234）
+- macOS / Linux / Windows
 - 内存 8GB+（bge-m3 模型约 1.1GB）
+- LM Studio（查询时需要，本地运行端口 1234）
+
+### GPU 加速（可选）
+
+embedding 生成支持 GPU 加速，显著提升索引速度。不同平台情况：
+
+| 平台 | GPU 支持 | 需要做什么 |
+|------|---------|-----------|
+| **Windows + NVIDIA RTX** | CUDA | 安装 NVIDIA 驱动即可，**不需要**单独安装 CUDA Toolkit |
+| **Linux + NVIDIA** | CUDA | 同上，安装 NVIDIA 驱动即可 |
+| **macOS (Apple Silicon)** | MPS | 自动检测，无需额外操作（部分算子不支持会自动回退 CPU） |
+| **无独显 / 其他** | CPU | 无需任何操作 |
+
+**NVIDIA 用户说明：**
+
+PyTorch 从 PyPI 安装时已自带 CUDA 12.x 运行时，不需要单独安装 CUDA Toolkit 或 cuDNN。
+唯一要求是安装 NVIDIA 显卡驱动（版本 525.60+）。
+
+检查驱动是否就绪：
+```bash
+nvidia-smi   # 能看到 GPU 信息即可
+```
+
+如果 `nvidia-smi` 报错，去 [NVIDIA 驱动下载](https://www.nvidia.com/drivers) 更新驱动。
+
+**Windows 用户额外说明：**
+
+Windows 上推荐用 PowerShell + venv：
+```powershell
+git clone https://github.com/dycx/novel-rag.git
+cd novel-rag
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python run.py 小说.txt
+```
 
 ## 快速开始
 
 ### 1. 安装
 
+**macOS / Linux：**
 ```bash
 git clone https://github.com/dycx/novel-rag.git
 cd novel-rag
 
 uv venv --python 3.11 .venv
 .venv/bin/pip install -r requirements.txt
+```
+
+**Windows：**
+```powershell
+git clone https://github.com/dycx/novel-rag.git
+cd novel-rag
+
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
 ```
 
 ### 2. 准备小说文件
@@ -176,6 +220,20 @@ A: 用 `--chapter-pattern` 自定义正则。先用 `grep -P "你的正则" 小�
 
 **Q: 索引中断了？**
 A: 用 `--step index --resume` 断点续传。
+
+**Q: 如何确认 GPU 是否在使用？**
+A: 索引时会打印 `Device: cuda` / `mps` / `cpu`。也可以手动验证：
+```python
+import torch
+print(f"CUDA: {torch.cuda.is_available()}")      # NVIDIA GPU
+print(f"MPS:  {torch.backends.mps.is_available()}")  # Apple Silicon
+```
+
+**Q: Windows 上 `pip install` 很慢？**
+A: 使用国内镜像：
+```powershell
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
 
 ## License
 
