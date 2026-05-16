@@ -36,9 +36,9 @@ def run_index(config: Config, resume: bool = False) -> None:
     print(f"加载 embedding 模型: {config.embedding_model}")
     t0 = time.time()
 
-    from sentence_transformers import SentenceTransformer
-    model = SentenceTransformer(config.embedding_model, trust_remote_code=True)
-    print(f"模型加载完成 ({time.time() - t0:.1f}s)")
+    from .device import load_model_safe
+    model, device = load_model_safe(config.embedding_model)
+    print(f"模型加载完成 ({time.time() - t0:.1f}s, device={device})")
 
     chunks = load_chunks(str(chunks_path))
     print(f"加载 {len(chunks)} 个切块")

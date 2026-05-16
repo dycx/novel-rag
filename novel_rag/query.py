@@ -13,12 +13,12 @@ from .config import Config
 
 
 def load_model(config: Config):
-    """加载 embedding 模型"""
-    from sentence_transformers import SentenceTransformer
+    """加载 embedding 模型（自动处理 MPS 兼容性）"""
+    from .device import load_model_safe
     print(f"加载 embedding 模型: {config.embedding_model}")
     t0 = time.time()
-    model = SentenceTransformer(config.embedding_model, trust_remote_code=True)
-    print(f"模型加载完成 ({time.time() - t0:.1f}s)")
+    model, device = load_model_safe(config.embedding_model)
+    print(f"模型加载完成 ({time.time() - t0:.1f}s, device={device})")
     return model
 
 
